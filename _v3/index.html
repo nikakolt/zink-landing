@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZINK · зин в подарок за один вечер</title>
+<meta name="description" content="Собери зин из одного листа A4 с твоими фото и словами, распечатай и подари близкому. Бесплатно и без регистрации.">
+<meta property="og:title" content="ZINK · зин в подарок за один вечер">
+<meta property="og:description" content="Кривенько, значит искренне">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=PT+Sans:wght@700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+
+<!-- Фильтр «грифельный карандаш»: дрожание линии и зернистость графита -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <filter id="graphite" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="wob"/>
+    <feDisplacementMap in="SourceGraphic" in2="wob" scale="3" xChannelSelector="R" yChannelSelector="G" result="line"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="8" result="grain"/>
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.75" result="mask"/>
+    <feComposite in="line" in2="mask" operator="in"/>
+  </filter>
+  <!-- Восковой мелок: линия шире, в ней больше просветов бумаги -->
+  <filter id="crayon" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="21" result="wob"/>
+    <feDisplacementMap in="SourceGraphic" in2="wob" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="line"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.55 0.35" numOctaves="2" seed="4" result="grain"/>
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.0" result="mask"/>
+    <feComposite in="line" in2="mask" operator="in"/>
+  </filter>
+  <!-- Для больших контурных букв: линия гуляет сильнее, как от руки -->
+  <filter id="scrawl" x="-5%" y="-10%" width="110%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.011 0.018" numOctaves="2" seed="5" result="wob"/>
+    <feDisplacementMap in="SourceGraphic" in2="wob" scale="14" xChannelSelector="R" yChannelSelector="G" result="line"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="1" seed="12" result="jit"/>
+    <feDisplacementMap in="line" in2="jit" scale="2.5" xChannelSelector="G" yChannelSelector="R" result="line2"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="8" result="grain"/>
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.75" result="mask"/>
+    <feComposite in="line2" in2="mask" operator="in"/>
+  </filter>
+</svg>
+
+<header class="bar">
+  <a class="logo" href="#top" aria-label="ZINK, наверх">ZINK</a>
+  <nav class="bar__nav mono" aria-label="Разделы">
+    <a href="#why">Зачем</a>
+    <a href="#can">Что можно</a>
+    <a href="#how">Как</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#price">Цена</a>
+  </nav>
+  <a class="bar__cta mono" href="https://zink.press/templates.html">Сделать зин <span aria-hidden="true">→</span></a>
+</header>
+
+<main id="top">
+
+<!-- 1. Первый экран -->
+<section class="hero scat" id="home" data-n="40" data-big="4" data-seed="101">
+  <div class="hero__bg" aria-hidden="true">ZINK</div>
+
+  <div class="hero__main">
+    <div class="hero__text">
+      <h1 class="hero__title">Зин в&nbsp;подарок за&nbsp;один вечер</h1>
+      <p class="hero__sub">Выбери шаблон, замени фото, распечатай и&nbsp;сложи по&nbsp;инструкции. Получится маленький журнал из&nbsp;одного листа&nbsp;A4.</p>
+      <a class="btn hero__btn" href="https://zink.press/templates.html">Сделать зин <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="scene" id="scene" aria-label="Зин листается сам: обложка, развороты, задник" role="img">
+      <div class="floor" id="floor" aria-hidden="true"></div>
+      <div class="scene__float" id="float">
+        <div class="zine" id="zine" aria-hidden="true"></div>
+      </div>
+    </div>
+    <a class="btn mbtn" href="https://zink.press/templates.html">Сделать зин <span aria-hidden="true">→</span></a>
+  </div>
+
+  <a class="hero__down mono" href="#why" aria-label="Листать дальше">↓</a>
+</section>
+
+<!-- Бегущая строка -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__row">
+    <span><b class="c-blue">Собери</b> · <b class="c-red">Распечатай</b> · <b class="c-green">Сложи</b> · <b class="c-pink">Подари</b> · </span><span><b class="c-blue">Собери</b> · <b class="c-red">Распечатай</b> · <b class="c-green">Сложи</b> · <b class="c-pink">Подари</b> · </span>
+  </div>
+</div>
+
+<!-- 2. Проблема: листы складываются стопкой по мере прокрутки -->
+<section class="story" id="why">
+  <div class="story__pin scat" data-n="30" data-big="3" data-seed="202">
+    <p class="story__k mono"><span>01</span> Зачем</p>
+    <div class="story__stack">
+      <article class="sheet" style="--r:-3deg; --x:-6%; --y:-4%">
+        <p class="sheet__n mono">лист 1</p>
+        <p class="sheet__t">Фотокниги в&nbsp;подарок почти всегда одинаковые.</p>
+      </article>
+      <article class="sheet" style="--r:2deg; --x:5%; --y:2%">
+        <p class="sheet__n mono">лист 2</p>
+        <p class="sheet__t">Их долго верстать, а&nbsp;выглядят они как образец из&nbsp;каталога.</p>
+      </article>
+      <article class="sheet" style="--r:-1deg; --x:-2%; --y:6%">
+        <p class="sheet__n mono">лист 3</p>
+        <p class="sheet__t">А&nbsp;самодельное запоминается. Даже если вышло неровно.</p>
+      </article>
+      <article class="sheet sheet--last" style="--r:1.5deg; --x:2%; --y:-1%">
+        <p class="sheet__n mono">лист 4</p>
+        <p class="sheet__t"><span class="mark">Кривенько, значит искренне.<svg class="sk" data-shape="ellipse" data-seed="7"></svg></span></p>
+      </article>
+    </div>
+    <div class="story__bar" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<!-- 3. Что можно: колонки раскрываются по нажатию -->
+<section class="can" id="can">
+  <div class="can__head scat" data-n="18" data-big="2" data-seed="303">
+    <p class="kicker mono"><span>02</span> Что можно</p>
+    <h2 class="h2">Всё, чтобы зин был похож на&nbsp;тебя</h2>
+  </div>
+
+  <div class="cols" role="tablist" aria-label="Возможности редактора">
+    <div class="col is-open">
+      <button class="col__tab" role="tab" aria-selected="true" aria-controls="c1" id="t1"><span class="col__name">Карандаш</span><sup class="mono">01</sup></button>
+      <div class="col__body" role="tabpanel" id="c1" aria-labelledby="t1">
+        <div class="col__pic pic pic--pencil">
+          <img src="../assets/img/t1-6.webp" alt="" class="page page--a" loading="lazy">
+          <svg class="sk" data-shape="doodle" data-seed="11"></svg>
+        </div>
+        <p class="col__text">Рисуй прямо на&nbsp;страницах грифельным карандашом. Есть ластик и&nbsp;любой цвет грифеля.</p>
+      </div>
+    </div>
+    <div class="col">
+      <button class="col__tab" role="tab" aria-selected="false" aria-controls="c2" id="t2"><span class="col__name">Детали</span><sup class="mono">02</sup></button>
+      <div class="col__body" role="tabpanel" id="c2" aria-labelledby="t2">
+        <div class="col__pic pic pic--decor">
+          <img src="../assets/img/t2-1.webp" alt="" class="page page--b" loading="lazy">
+          <img src="../assets/img/t2-3.webp" alt="" class="page page--c" loading="lazy">
+        </div>
+        <p class="col__text">Скрепки, старая бумага, кляксы. Любую деталь шаблона можно оставить или спрятать одной кнопкой.</p>
+      </div>
+    </div>
+    <div class="col">
+      <button class="col__tab" role="tab" aria-selected="false" aria-controls="c3" id="t3"><span class="col__name">Фото и&nbsp;текст</span><sup class="mono">03</sup></button>
+      <div class="col__body" role="tabpanel" id="c3" aria-labelledby="t3">
+        <div class="col__pic pic pic--move">
+          <div class="mini">
+            <div class="mini__sel"><img src="../assets/img/main-photo.webp" alt="" loading="lazy"><i></i><i></i><i></i><i></i></div>
+            <span class="mini__text">наш&nbsp;август</span>
+          </div>
+        </div>
+        <p class="col__text">Двигай и&nbsp;увеличивай фото, выбирай кадр, пиши прямо на&nbsp;странице. Как в&nbsp;Figma, только проще.</p>
+      </div>
+    </div>
+    <div class="col">
+      <button class="col__tab" role="tab" aria-selected="false" aria-controls="c4" id="t4"><span class="col__name">Свой зин</span><sup class="mono">04</sup></button>
+      <div class="col__body" role="tabpanel" id="c4" aria-labelledby="t4">
+        <div class="col__pic pic pic--fan">
+          <img src="../assets/img/t2-1.webp" alt="" loading="lazy">
+          <img src="../assets/img/t1-1.webp" alt="" loading="lazy">
+          <img src="../assets/img/t2-4.webp" alt="" loading="lazy">
+        </div>
+        <p class="col__text">Собери зин из&nbsp;страниц разных шаблонов и&nbsp;расставь их в&nbsp;любом порядке.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Как: три шага в сетке -->
+<section class="how" id="how">
+  <div class="how__head scat" data-n="16" data-big="1" data-seed="404">
+    <p class="kicker mono"><span>03</span> Как</p>
+    <h2 class="h2">Сделать зин не&nbsp;так сложно</h2>
+    <p class="lead">Ни&nbsp;навыков дизайна, ни&nbsp;программ, ни&nbsp;регистрации. Всё прямо в&nbsp;браузере.</p>
+  </div>
+  <ol class="grid3">
+    <li class="cell scat" data-n="6" data-big="0" data-seed="91">
+      <span class="cell__n c-blue" aria-hidden="true">1</span>
+      <div class="cell__pic pic pic--fan pic--small">
+        <img src="../assets/img/t2-1.webp" alt="" loading="lazy">
+        <img src="../assets/img/t1-1.webp" alt="" loading="lazy">
+        <img src="../assets/img/t2-4.webp" alt="" loading="lazy">
+      </div>
+      <p class="cell__t">Выбери шаблон или собери свой из&nbsp;разных страниц.</p>
+    </li>
+    <li class="cell scat" data-n="6" data-big="0" data-seed="92">
+      <span class="cell__n c-red" aria-hidden="true">2</span>
+      <div class="cell__pic pic pic--shot"><img src="../assets/img/editor.webp" alt="Редактор ZINK" loading="lazy"></div>
+      <p class="cell__t">Вставь свои фото и&nbsp;текст. Подвинь, увеличь, дорисуй.</p>
+    </li>
+    <li class="cell scat" data-n="6" data-big="0" data-seed="93">
+      <span class="cell__n c-green" aria-hidden="true">3</span>
+      <div class="cell__pic pic pic--shot pic--sheet">
+        <img src="../assets/img/sheet.webp" alt="Лист A4 с восемью страницами зина" loading="lazy">
+        <svg class="sk" data-shape="fold" data-seed="31"></svg>
+      </div>
+      <p class="cell__t">Распечатай лист&nbsp;A4 и&nbsp;сложи. Один надрез, пара сгибов, и&nbsp;зин готов.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- 5. Отзывы: записки разлетаются по странице -->
+<section class="notes" id="reviews">
+  <div class="notes__head">
+    <p class="kicker mono"><span>04</span> Отзывы</p>
+    <h2 class="h2">Настоящие отзывы*</h2>
+    <p class="notes__star mono">*портреты нарисованы карандашом</p>
+  </div>
+  <div class="notes__field scat" data-n="30" data-big="3" data-seed="505">
+    <figure class="note" style="--r:-4deg; --sp:.12">
+      <div class="note__face"><svg class="sk" data-shape="face" data-seed="41"></svg></div>
+      <blockquote>«Она сделала мне очень кривую косую открытку, но&nbsp;это было очень мило»</blockquote>
+      <figcaption class="mono">Аня</figcaption>
+    </figure>
+    <figure class="note" style="--r:3deg; --sp:-.08">
+      <div class="note__face"><svg class="sk" data-shape="face" data-seed="47"></svg></div>
+      <blockquote>«Такое не&nbsp;сгенерируешь»</blockquote>
+      <figcaption class="mono">Катя</figcaption>
+    </figure>
+    <figure class="note" style="--r:-1.5deg; --sp:.2">
+      <div class="note__face"><svg class="sk" data-shape="face" data-seed="53"></svg></div>
+      <blockquote>«Человек же потратил время, это ценно»</blockquote>
+      <figcaption class="mono">Лера</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 6. Цена: чек со счётчиком -->
+<section class="price" id="price">
+  <div class="price__text scat" data-n="12" data-big="1" data-seed="606">
+    <p class="kicker mono"><span>05</span> Цена</p>
+    <h2 class="h2">Сколько стоит такой подарок?</h2>
+    <p class="lead">Давай посчитаем. Конструктор бесплатный, платишь только за&nbsp;печать.</p>
+    <div class="counter" role="group" aria-label="Сколько зинов">
+      <span class="counter__label">Скольким людям подаришь?</span>
+      <div class="counter__ctrl">
+        <button type="button" class="counter__btn" data-d="-1" aria-label="Меньше">−</button>
+        <output class="counter__val" id="cnt">1</output>
+        <button type="button" class="counter__btn" data-d="1" aria-label="Больше">+</button>
+      </div>
+    </div>
+  </div>
+  <div class="price__receipt scat" data-n="16" data-big="2" data-seed="707">
+    <div class="receipt-wrap"><div class="receipt" aria-live="polite">
+      <p class="receipt__head mono">ZINK · чек</p>
+      <ul class="receipt__rows mono">
+        <li><span>Шаблон</span><i></i><span>0 ₽</span></li>
+        <li><span>Редактор</span><i></i><span>0 ₽</span></li>
+        <li><span>Регистрация</span><i></i><span>не нужна</span></li>
+        <li><span>Печать листа A4 <em id="cntx">× 1</em></span><i></i><span id="print">≈ 100 ₽</span></li>
+        <li><span>Один вечер</span><i></i><span>твой</span></li>
+      </ul>
+      <p class="receipt__total mono"><span>Итого</span><span class="mark"><span id="total">≈ 100 ₽</span><svg class="sk" data-shape="ellipse" data-seed="52"></svg></span></p>
+      <p class="receipt__note mono">Цена печати средняя, в&nbsp;копицентре или дома.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- 7. Большая кнопка -->
+<a class="big scat" href="https://zink.press/templates.html" data-n="20" data-big="3" data-seed="808">
+  <span class="big__k mono">Попробуем?</span>
+  <span class="big__t">Сделать зин <span class="big__arr" aria-hidden="true">→</span></span>
+</a>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__cell foot__logo"><a class="logo" href="#top">ZINK</a></div>
+  <div class="foot__cell mono">Кривенько, значит искренне</div>
+  <div class="foot__cell"><a class="mono" href="https://zink.press/templates.html">Шаблоны ↗</a></div>
+  <div class="foot__cell"><a class="mono" href="https://zink.press/">zink.press ↗</a></div>
+  <div class="foot__cell mono muted">Бесплатно, без регистрации</div>
+  <div class="foot__cell mono muted">© 2026</div>
+</footer>
+
+<script src="../js/home-pages.js"></script>
+<script src="../js/home3d.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>
