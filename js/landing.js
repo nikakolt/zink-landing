@@ -371,6 +371,7 @@
 
   // --- счётчик в чеке
   var PRICE = 100, n = 1, MAX = 30;
+  if (document.getElementById('cnt')) (function () {
   var val = document.getElementById('cnt'), cntx = document.getElementById('cntx');
   var print = document.getElementById('print'), total = document.getElementById('total');
   var btns = document.querySelectorAll('.counter__btn');
@@ -386,6 +387,7 @@
     b.addEventListener('click', function () { n = Math.max(1, Math.min(MAX, n + +b.dataset.d)); upd(); });
   });
   upd();
+  })();
 
   // --- колонки «Что можно»: открывается одна
   var cols = [].slice.call(document.querySelectorAll('.col'));

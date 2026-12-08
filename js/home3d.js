@@ -6,6 +6,7 @@
   var zine = document.getElementById('zine');
   var floor = document.getElementById('floor');
   var home = document.getElementById('home');
+  if (!scene || !zine || !floatEl || !floor || !home) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var RATIO = 595 / 842;
 
@@ -224,6 +225,8 @@
 
   layout();
   window.addEventListener('resize', layout);
+  // в Тильде блок может поменять размер без изменения окна
+  if (window.ResizeObserver) new ResizeObserver(function () { layout(); }).observe(scene);
   frame(performance.now());   // сразу ставим листы по местам, ещё до загрузки страниц
   paint();
 })();
