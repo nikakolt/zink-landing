@@ -406,6 +406,7 @@
 
 /* ---------- цена: чек на бумажном фоне ---------- */
 #rec6651908401 { background: #F4F2EC !important; padding-top: 48px !important; padding-bottom: 64px !important; }
+@media (max-width: 1000px) { #rec6651908401 .zk-price { padding: 0 20px; } }
 
 /* ---------- финал: огромная надпись вместо кнопки ---------- */
 #rec6651987701 { padding: 56px 24px 64px !important; }
@@ -437,3 +438,81 @@
 }
 .t-records .t017 .t-container, .t-records .t030 .t-container, .t-records .t1331 .t-container, .t-records .t1007 .t-section__container { box-sizing: border-box !important; }
 #rec6651117401 .t-col { padding-left: 0 !important; padding-right: 0 !important; }
+
+/* ---------- цена: две колонки, как на лендинге ---------- */
+@media (min-width: 1001px) {
+  .t-records #rec6651887101 { position: absolute !important; left: 0; width: 50%; z-index: 2; box-sizing: border-box; padding-top: 96px !important; padding-bottom: 0 !important; background: transparent !important; border-top: 0 !important; }
+  .t-records #rec6651908401 { padding: 0 !important; border-top: 1px solid #141413 !important; background: linear-gradient(90deg, #fff calc(50% - .5px), #141413 calc(50% - .5px), #141413 calc(50% + .5px), #F4F2EC calc(50% + .5px)) !important; }
+  .t-records #rec6651908401 .zk-price { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 0; padding: 0; min-height: 600px; width: 100%; margin: 0; box-sizing: border-box; }
+  .t-records #rec6651908401 .zk-price .counter { grid-column: 1; grid-row: 1; justify-content: flex-start; margin: 0; padding: 316px 24px 0; }
+  .t-records #rec6651908401 .zk-price .receipt-wrap { grid-column: 2; grid-row: 1; align-self: center; justify-self: center; margin: 72px 0; }
+}
+
+/* ---------- одинаковые отступы у заголовков разделов ---------- */
+.t-records #rec6651472201, .t-records #rec6651802801 { padding-top: 72px !important; padding-bottom: 40px !important; }
+.t-records #rec6651544101 { padding-top: 72px !important; padding-bottom: 0 !important; }
+.t-records #rec6651544101 .t-section__title { margin-bottom: 0 !important; }
+.t-records #rec6651544101 .t1007__container { margin-top: 40px !important; }
+@media (min-width: 1001px) { .t-records #rec6651887101 { padding-top: 72px !important; } .t-records #rec6651908401 .zk-price .counter { padding-top: 268px; } }
+@media (max-width: 1000px) { .t-records #rec6651887101 { padding-top: 72px !important; padding-bottom: 32px !important; } }
+
+/* ---------- «Как»: одинаковые плитки и контурные цифры ---------- */
+.t-records #rec6651544101 .t1007__col { padding: 24px 24px 32px !important; max-width: none !important; }
+.t-records #rec6651544101 .t1007__col-wrapper { max-width: none !important; }
+.t-records #rec6651544101 .t1007__bgimg { width: 100% !important; height: auto !important; aspect-ratio: 4 / 3.2; padding: 7% !important; box-sizing: border-box !important; background-origin: content-box !important; background-clip: border-box !important; background-size: contain !important; background-position: center center !important; background-repeat: no-repeat !important; background-color: #F4F2EC !important; margin: 0 !important; }
+.t-records #rec6651544101 .t1007__descr::before { font: 700 clamp(90px, 9vw, 140px)/.8 'PT Sans', sans-serif !important; color: transparent !important; -webkit-text-stroke: 1.2px #3E3E40; margin: 28px 0 20px !important; }
+.t-records #rec6651544101 .t1007__descr { font-size: 16px !important; }
+/* ================= ZINK · как в лендинге (дополнение) ================= */
+/* меню: справа текстовая ссылка вместо чёрной кнопки */
+.t-records #rec6650488101 .t-menu-base__button .t-btnflex { background: transparent !important; color: #141413 !important; height: auto !important; padding: 0 !important; border-radius: 0 !important; font: 400 12px/1.5 'IBM Plex Mono', monospace !important; text-transform: uppercase; letter-spacing: .03em; }
+.t-records #rec6650488101 .t-menu-base__button .t-btnflex * { color: #141413 !important; font: inherit !important; }
+.t-records #rec6650488101 .t-menu-base__button .t-btnflex:hover .t-btnflex__text { text-decoration: underline; text-underline-offset: 4px; }
+
+/* подписи разделов: «02 Что можно», «03 Как» и т.д. */
+.t-records .t030__title::before, .t-records .t1007 .t-section__title::before {
+  display: block !important; margin-bottom: 20px !important; font: 400 12px/1.5 'IBM Plex Mono', monospace !important;
+  letter-spacing: .03em; text-transform: uppercase; word-spacing: 0; text-shadow: none;
+  color: transparent !important; background: linear-gradient(90deg, #8A8A86 0 26px, #141413 26px) !important; -webkit-background-clip: text !important; background-clip: text !important;
+}
+#rec6651544101 .t-section__title::before { content: "03\00a0\00a0\00a0Как" !important; }
+#rec6651802801 .t030__title::before { content: "04\00a0\00a0\00a0Отзывы" !important; }
+#rec6651887101 .t030__title::before { content: "05\00a0\00a0\00a0Цена" !important; }
+.t-records .t030 .t-title, .t-records .t1007 .t-section__title { font-size: clamp(30px, 3.6vw, 52px) !important; line-height: 1.08 !important; }
+
+/* «Что можно»: только подпись раздела, на бумаге, как в лендинге */
+.t-records #rec6651472201 { background: #F4F2EC !important; padding-top: 72px !important; padding-bottom: 28px !important; }
+.t-records #rec6651472201 .t030__title { font: 400 12px/1.5 'IBM Plex Mono', monospace !important; text-transform: uppercase; letter-spacing: .03em !important; word-spacing: 0 !important; text-shadow: none !important; color: #141413 !important; }
+.t-records #rec6651472201 .t030__title::before { content: "02" !important; display: inline-block !important; margin: 0 14px 0 0 !important; color: #8A8A86 !important; background: none !important; }
+
+/* «Как»: подзаголовок и цифра над картинкой */
+.t-records #rec6651544101 .js-block-header .t-col::after { content: "Ни навыков дизайна, ни программ, ни регистрации. Всё прямо в браузере."; display: block; margin-top: 20px; max-width: 440px; font: 400 16px/1.55 Inter, sans-serif; color: #6B6B67; }
+.t-records #rec6651544101 .t1007__descr::before { content: none !important; display: none !important; }
+.t-records #rec6651544101 .t1007__col-wrapper { display: flex !important; flex-direction: column; }
+.t-records #rec6651544101 .t1007__col-wrapper::before { order: -1; display: block; margin: 0 0 24px; font: 700 clamp(90px, 10vw, 150px)/.8 'PT Sans', sans-serif; color: transparent; -webkit-text-stroke: 1.2px #3E3E40; }
+.t-records #rec6651544101 .t1007__col:nth-child(1) .t1007__col-wrapper::before { content: "1"; }
+.t-records #rec6651544101 .t1007__col:nth-child(2) .t1007__col-wrapper::before { content: "2"; }
+.t-records #rec6651544101 .t1007__col:nth-child(3) .t1007__col-wrapper::before { content: "3"; }
+.t-records #rec6651544101 .t1007__descr { margin-top: 20px !important; }
+
+/* финал: «Сделать зин →» слева, ячейки справа */
+@media (min-width: 761px) {
+  .t-records #rec6651987701 { position: absolute !important; left: 0; width: 78%; height: 280px; box-sizing: border-box; display: flex; align-items: center; padding: 0 24px !important; z-index: 2; }
+  .t-records #rec6651987701 .t1331 { width: 100%; }
+  .t-records #rec6652081001 { margin-left: 78%; height: 280px; box-sizing: border-box; border-left: 1px solid #141413 !important; border-top: 1px solid #141413 !important; }
+  .t-records #rec6652081001 .t389, .t-records #rec6652081001 .t389__maincontainer { height: 100% !important; }
+  .t-records #rec6652081001 .t389__content { display: flex !important; flex-direction: column; height: 100%; padding: 0 !important; }
+  .t-records #rec6652081001 .t389__col { width: auto !important; max-width: none !important; flex: 1; display: flex !important; align-items: center; padding: 0 24px !important; border-bottom: 1px solid #141413; text-align: left !important; margin: 0 !important; }
+  .t-records #rec6652081001 .t389__col_mobile { display: none !important; }
+  .t-records #rec6652081001 .t389__col:last-child { order: 1; }
+  .t-records #rec6652081001 .t389__col_center { order: 2; }
+  .t-records #rec6652081001 .t389__content::after { order: 3; content: "Бесплатно, без регистрации"; flex: 1; display: flex; align-items: center; padding: 0 24px; border-bottom: 1px solid #141413; font: 400 12px/1.5 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .03em; color: #8A8A86; }
+  .t-records #rec6652081001 .t389__col_hiddenmobile { order: 4; border-bottom: 0; }
+  .t-records #rec6652081001 .t389__centercontainer, .t-records #rec6652081001 .t389__list { margin: 0 !important; padding: 0 !important; text-align: left !important; }
+  .t-records #rec6652081001 .t389__scroll { text-align: left !important; }
+  .t-records #rec6652081001 .t389_scrolltop { font: 700 22px/1 'PT Sans', sans-serif !important; text-transform: none !important; letter-spacing: .01em !important; }
+  .t-records #rec6652081001 .t389__icon { display: none !important; }
+  .t-records #rec6652081001 .t389__copyright { color: #8A8A86 !important; }
+}
+@media (min-width: 1001px) { .t-records #rec6651908401 .zk-price .counter { padding-top: 336px !important; } }
+.t-records #rec6652081001 .t389__list_item { margin: 0 !important; padding: 0 !important; }
+.t-records #rec6652081001 .t389__list_item a { font-size: 12px !important; }
