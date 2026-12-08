@@ -336,3 +336,104 @@
 
 /* бумажный фон разделов с кодом, чтобы стык с нативными блоками был мягким */
 .t-records .t-rec .zk .story, .t-records .t-rec .zk .can { margin: 0; }
+
+/* ================================================================
+   Раскладка под страницу zinkzinkich.tilda.ws
+   (номера блоков rec… взяты с этой страницы; если блок пересоздать,
+   номер поменяется и его нужно будет заменить здесь)
+   ================================================================ */
+.t-records { position: relative; }
+.t-records .t-rec { border-bottom: 0 !important; }
+
+/* линии только между разделами, как в сетке лендинга */
+#rec6651439501, #rec6651472201, #rec6651544101, #rec6651802801, #rec6651887101, #rec6651987701 { border-top: 1px solid #141413 !important; }
+
+/* заголовки разделов: слева, с номером, как на лендинге */
+.t-records .t030 .t-container, .t-records .t1007 .t-section__container { max-width: none !important; padding: 0 24px !important; }
+.t-records .t030 .t-col, .t-records .t1007 .js-block-header .t-col { width: auto !important; max-width: 880px; margin: 0 !important; }
+.t-records .t030 .t-title, .t-records .t030 .t-descr, .t-records .t1007 .t-section__title { text-align: left !important; }
+.t-records .t030 .t-descr { max-width: 460px; margin-top: 18px !important; }
+.t-records .t030__title::before, .t-records .t1007 .t-section__title::before {
+  display: block; margin-bottom: 18px;
+  font: 400 12px/1.5 'IBM Plex Mono', monospace; letter-spacing: .03em; color: #8A8A86; text-shadow: none; word-spacing: 0;
+}
+#rec6651472201, #rec6651802801, #rec6651887101 { padding-top: 88px !important; padding-bottom: 36px !important; }
+#rec6651472201 .t030__title::before { content: "02"; }
+#rec6651544101 .t-section__title::before { content: "03"; }
+#rec6651802801 .t030__title::before { content: "04"; }
+#rec6651887101 .t030__title::before { content: "05"; }
+
+/* ---------- первый экран: текст слева, 3D-зин справа ---------- */
+@media (min-width: 761px) {
+  #rec6651077901 { padding-top: calc(50vh - 150px) !important; padding-bottom: 0 !important; position: relative; z-index: 3; pointer-events: none; }
+  #rec6651117401 { padding-top: 32px !important; padding-bottom: calc(50vh - 150px) !important; position: relative; z-index: 3; pointer-events: none; }
+  #rec6651077901 a, #rec6651117401 a { pointer-events: auto; }
+  #rec6651077901 .t-container, #rec6651117401 .t-container { max-width: none !important; margin: 0 !important; }
+  #rec6651077901 .t-col, #rec6651117401 .t-col { width: 32vw !important; min-width: 320px; margin: 0 0 0 max(40px, 9vw) !important; }
+  #rec6651077901 .t-container { text-align: left !important; }
+  #rec6651077901 .t-title { font-size: clamp(36px, 3.4vw, 52px) !important; line-height: .96 !important; text-align: left !important; word-spacing: -0.3em; }
+  #rec6651077901 .t-descr { margin-top: 24px !important; max-width: 360px; font-size: 15px !important; text-align: left !important; }
+  #rec6651117401 .t1331__row { justify-content: flex-start !important; }
+  #rec6651345801 { position: absolute !important; top: 0; left: 38%; right: 0; height: 100vh; padding: 0 !important; z-index: 1; }
+  #rec6651345801 .zk-hero { height: 100vh; min-height: 560px; }
+}
+@media (max-width: 760px) {
+  #rec6651077901 { padding-top: 88px !important; padding-bottom: 0 !important; }
+  #rec6651077901 .t-title, #rec6651077901 .t-descr { text-align: left !important; }
+  #rec6651077901 .t-title { font-size: 32px !important; }
+  #rec6651117401 { padding-top: 20px !important; padding-bottom: 0 !important; }
+  #rec6651117401 .t1331__row { justify-content: flex-start !important; }
+  #rec6651345801 .zk-hero { height: 62vh; min-height: 380px; }
+}
+
+/* ---------- «Как»: большие картинки и линии между шагами ---------- */
+#rec6651544101 { padding-top: 88px !important; padding-bottom: 0 !important; }
+#rec6651544101 .t1007__container { max-width: none !important; margin: 48px 0 0 !important; border-top: 1px solid #141413; display: flex; }
+#rec6651544101 .t1007__col { flex: 1; width: auto !important; margin: 0 !important; padding: 24px 24px 40px !important; border-right: 1px solid #141413; }
+#rec6651544101 .t1007__col:last-child { border-right: 0; }
+#rec6651544101 .t1007__line { display: none !important; }
+#rec6651544101 .t1007__col-wrapper { width: 100% !important; padding: 0 !important; text-align: left !important; }
+#rec6651544101 .t1007__bgimg { width: 100% !important; height: 0 !important; padding-bottom: 72%; background-size: contain !important; background-repeat: no-repeat; background-position: center; background-color: #F4F2EC; border-radius: 0 !important; margin: 0 0 20px !important; box-shadow: none; }
+#rec6651544101 .t1007__descr { text-align: left !important; color: #141413 !important; max-width: 320px; margin: 0 !important; }
+#rec6651544101 .t1007__col:nth-child(1) .t1007__descr::before { content: "1"; }
+#rec6651544101 .t1007__col:nth-child(2) .t1007__descr::before { content: "2"; }
+#rec6651544101 .t1007__col:nth-child(3) .t1007__descr::before { content: "3"; }
+#rec6651544101 .t1007__descr::before { display: block; margin: -4px 0 14px; font: 400 64px/1 'Courier New', monospace; color: #3E3E40; }
+@media (max-width: 760px) {
+  #rec6651544101 .t1007__container { display: block; }
+  #rec6651544101 .t1007__col { border-right: 0; border-bottom: 1px solid #141413; }
+}
+
+/* ---------- цена: чек на бумажном фоне ---------- */
+#rec6651908401 { background: #F4F2EC !important; padding-top: 48px !important; padding-bottom: 64px !important; }
+
+/* ---------- финал: огромная надпись вместо кнопки ---------- */
+#rec6651987701 { padding: 56px 24px 64px !important; }
+#rec6651987701 .t-container, #rec6651987701 .t-col { max-width: none !important; width: auto !important; margin: 0 !important; }
+#rec6651987701 .t1331__row { justify-content: flex-start !important; }
+#rec6651987701 .t-btn, #rec6651987701 .t-btnflex { background: transparent !important; height: auto !important; padding: 0 !important; }
+#rec6651987701 .t-btnflex__text, #rec6651987701 .t-btn * { color: #141413 !important; font: 400 clamp(54px, 9vw, 150px)/.95 'Courier New', 'Courier Prime', monospace !important; letter-spacing: -.04em; word-spacing: -.25em; text-shadow: 0 0 .6px rgba(20,20,19,.55); }
+#rec6651987701 .t-btn:hover, #rec6651987701 .t-btnflex:hover { background: transparent !important; }
+#rec6651987701 .t-btnflex:hover .t-btnflex__text { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .12em; }
+
+/* ---------- подвал: белый, в линию ---------- */
+#rec6652081001 { background: #FFFFFF !important; border-top: 1px solid #141413 !important; padding: 0 !important; }
+#rec6652081001 .t389__maincontainer { background: transparent !important; }
+#rec6652081001 .t389__typo, #rec6652081001 a { font-family: 'IBM Plex Mono', monospace !important; font-size: 12px !important; text-transform: uppercase; letter-spacing: .03em !important; color: #141413 !important; }
+#rec6652081001 .t389__content { padding: 22px 24px !important; }
+
+/* последний служебный блок с кодом не занимает место */
+#rec6652156201 { padding: 0 !important; height: 0; overflow: hidden; }
+
+/* выравнивание текста по левому краю колонок */
+.t-records .t017 .t-col, .t-records .t030 .t-col { padding-left: 0 !important; padding-right: 0 !important; }
+.t-records .t030__title, .t-records .t030__descr { margin-left: 0 !important; margin-right: 0 !important; }
+#rec6651077901 .t017__title, #rec6651077901 .t017__descr { margin-left: 0 !important; margin-right: 0 !important; max-width: 420px; }
+@media (max-width: 760px) {
+  .t-records .t030 .t-container, .t-records .t1007 .t-section__container { padding: 0 20px !important; }
+  #rec6651077901 .t-container, #rec6651117401 .t-container { max-width: none !important; padding: 0 20px !important; }
+  #rec6651077901 .t-col, #rec6651117401 .t-col { width: auto !important; margin: 0 !important; }
+  #rec6651987701 .t-btnflex__text, #rec6651987701 .t-btn * { font-size: 15vw !important; }
+}
+.t-records .t017 .t-container, .t-records .t030 .t-container, .t-records .t1331 .t-container, .t-records .t1007 .t-section__container { box-sizing: border-box !important; }
+#rec6651117401 .t-col { padding-left: 0 !important; padding-right: 0 !important; }
