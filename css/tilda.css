@@ -275,3 +275,64 @@
 /* счётчик и чек в HTML-элементе */
 .zk .zk-price { display: flex; flex-direction: column; align-items: center; gap: 36px; padding: 24px 12px; }
 .zk .zk-price .counter { margin: 0; justify-content: center; }
+
+/* ================================================================
+   Нативные блоки Тильды в стиле лендинга ZINK.
+   Работает только на опубликованной странице.
+   ================================================================ */
+.t-records { background: #FFFFFF; }
+.t-records .t-rec { border-bottom: 1px solid #141413; }
+.t-records .t-rec:last-child { border-bottom: 0; }
+
+/* заголовки: печатная машинка */
+.t-records .t-title, .t-records .t-section__title, .t-records .t-heading, .t-records .t-name_xl, .t-records .t-name_xxl {
+  font-family: 'Courier New', 'Courier Prime', 'Nimbus Mono PS', FreeMono, monospace !important;
+  font-weight: 400 !important; letter-spacing: -0.03em !important; word-spacing: -0.25em;
+  line-height: 1.02 !important; color: #141413 !important; text-shadow: 0 0 .5px rgba(20,20,19,.5);
+}
+.t-records .t-title_xl, .t-records .t-title_xxl { font-size: clamp(36px, 3.6vw, 56px) !important; }
+.t-records .t-title_lg, .t-records .t-title_md, .t-records .t-section__title { font-size: clamp(30px, 3.2vw, 48px) !important; }
+.t-records .t-name { font-family: 'Courier New', monospace !important; font-weight: 400 !important; letter-spacing: -0.02em !important; color: #141413 !important; }
+
+/* текст: спокойный гротеск, серый */
+.t-records .t-descr, .t-records .t-text, .t-records .t-section__descr {
+  font-family: Inter, system-ui, sans-serif !important; font-weight: 400 !important;
+  font-size: 16px !important; line-height: 1.55 !important; color: #6B6B67 !important;
+}
+.t-records .t-uptitle { font-family: 'IBM Plex Mono', monospace !important; font-size: 12px !important; text-transform: uppercase; letter-spacing: .03em !important; color: #8A8A86 !important; }
+
+/* кнопки: чёрный прямоугольник */
+.t-records .t-btn, .t-records .t-submit, .t-records .t-btnflex {
+  background: #141413 !important; color: #F4F2EC !important; border: 0 !important; border-radius: 0 !important;
+  font-family: Inter, sans-serif !important; font-weight: 500 !important; font-size: 15px !important;
+  height: 48px !important; padding: 0 22px !important; box-shadow: none !important; transition: background .2s;
+}
+.t-records .t-btn:hover, .t-records .t-submit:hover, .t-records .t-btnflex:hover { background: #3A3A38 !important; }
+.t-records .t-btn *, .t-records .t-submit *, .t-records .t-btnflex * { color: #F4F2EC !important; }
+
+/* меню: белая полоса с линией, моноширинные пункты */
+.t-records .t-menu-base, .t-records [class*="t-menu"] .t-menu__wrapper, .t-records .t228__maincontainer {
+  background: rgba(255,255,255,.96) !important; border-bottom: 1px solid #141413 !important; box-shadow: none !important;
+}
+.t-records .t-menu-base a, .t-records .t-menu__link-item, .t-records .t228__list_item a {
+  font-family: 'IBM Plex Mono', monospace !important; font-size: 12px !important; font-weight: 400 !important;
+  text-transform: uppercase; letter-spacing: .03em !important; color: #141413 !important;
+}
+.t-records .t-menu-base__logo-text, .t-records .t-menu-base [class*="logo"] { font-family: 'PT Sans', sans-serif !important; font-weight: 700 !important; font-size: 22px !important; color: #141413 !important; letter-spacing: .01em !important; }
+
+/* колонки «Как» и картинки: бумага и мягкая тень */
+.t-records .t-img, .t-records .t-bgimg { box-shadow: 0 1px 2px rgba(40,36,30,.15), 0 10px 24px -10px rgba(40,36,30,.3); }
+.t-records .t-card__title { font-family: 'Courier New', monospace !important; font-weight: 400 !important; letter-spacing: -0.02em !important; color: #141413 !important; }
+
+/* форма заявки: поля в линию */
+.t-records .t-form .t-input, .t-records .t-input-block input, .t-records .t-input-block textarea {
+  background: transparent !important; border: 0 !important; border-bottom: 1px solid #141413 !important; border-radius: 0 !important;
+  font-family: Inter, sans-serif !important; font-size: 16px !important; color: #141413 !important; padding-left: 0 !important;
+}
+.t-records .t-input-title, .t-records .t-input-subtitle { font-family: 'IBM Plex Mono', monospace !important; font-size: 12px !important; text-transform: uppercase; letter-spacing: .03em !important; color: #6B6B67 !important; }
+
+/* подвал */
+.t-records [class*="t-footer"], .t-records .t-rec_pt_0 + .t-rec:last-child { font-family: 'IBM Plex Mono', monospace; }
+
+/* бумажный фон разделов с кодом, чтобы стык с нативными блоками был мягким */
+.t-records .t-rec .zk .story, .t-records .t-rec .zk .can { margin: 0; }
